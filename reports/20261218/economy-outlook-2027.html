@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>2027 台灣經濟前景｜房市 × 股市整合分析</title>
+<style>
+  :root{--bg:#F1EADA; --card:#FAF7F0; --ink:#2E2E2E; --brown:#584738; --gold:#BA9F6F; --red:#A63A32; --green:#4B6455; --line:#D9CFBA; --soft:#F3EDE0;
+        --sans:"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei","Heiti TC",sans-serif;
+        --serif:"PingFang TC","Noto Serif TC","Noto Serif CJK TC","Songti TC","Microsoft JhengHei",serif;}
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%; background:var(--bg);}
+  body{background:var(--bg); font-family:var(--sans); color:var(--ink); -webkit-font-smoothing:antialiased; font-size:16px; line-height:1.6;}
+  .page{width:100%; max-width:760px; margin:0 auto; padding:0 16px 28px;}
+  b{font-weight:700;}
+  .red{color:var(--red);} .grn{color:var(--green);}
+  .tg{display:inline-block; font-size:.78em; font-weight:700; letter-spacing:.5px; padding:0 6px; border-radius:5px; vertical-align:2px; white-space:nowrap; line-height:1.5;}
+  .tg.c{color:var(--brown); border:1.2px solid var(--gold); background:rgba(186,159,111,.14);}
+  .tg.j{color:var(--brown); border:1.2px solid rgba(88,71,56,.45);}
+  .tg.i{color:var(--green); border:1.2px solid rgba(75,100,85,.5);}
+
+  header{position:relative; text-align:center; padding:18px 0 12px;}
+  header svg.sun{display:block; width:100%; max-width:300px; height:auto; margin:0 auto 2px;}
+  .brand{position:absolute; top:18px; right:0; font-size:12px; letter-spacing:3px; color:var(--brown); text-align:right; line-height:1.5;}
+  .brand b{display:block; font-size:15px; letter-spacing:4px; color:var(--ink); font-weight:600;}
+  h1{font-family:var(--serif); font-size:clamp(22px,5.6vw,38px); font-weight:700; letter-spacing:1.5px; margin-top:4px; line-height:1.35;}
+  .subtitle{font-size:15px; letter-spacing:2px; color:var(--brown); margin-top:4px;}
+
+  .toc{position:sticky; top:0; z-index:20; background:rgba(241,234,218,.96); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); margin:0 -16px;}
+  .tocin{display:flex; gap:8px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding:8px 16px; scrollbar-width:none;}
+  .tocin::-webkit-scrollbar{display:none;}
+  .toc a{flex:0 0 auto; text-decoration:none; color:var(--brown); font-size:14px; font-weight:600; border:1.2px solid var(--gold); border-radius:999px; padding:4px 12px; background:var(--card); white-space:nowrap;}
+  .toc a:active,.toc a:hover{background:var(--brown); color:#FAF7F0;}
+  [id]{scroll-margin-top:56px;}
+
+  .sec{margin-top:26px;}
+  .sh{display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:nowrap;}
+  .sh .idx{font-family:var(--serif); font-size:17px; color:var(--gold); letter-spacing:1px;}
+  .sh h2{font-family:var(--serif); font-size:clamp(19px,4.6vw,26px); font-weight:700; letter-spacing:1.5px; line-height:1.3;}
+  .sh .ln{flex:1 1 10px; min-width:6px; height:1px; background:linear-gradient(90deg,var(--gold),rgba(186,159,111,0));}
+  .sh .tg{flex:0 0 auto;}
+  .card{background:var(--card); border:1.5px solid var(--line); border-radius:14px;}
+
+  .concl{background:var(--ink); color:#F6F1E6; border-radius:18px; padding:18px 18px 18px 22px; position:relative; overflow:hidden; margin-top:14px;}
+  .concl:before{content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:var(--gold);}
+  .concl .tag{display:inline-block; font-size:14px; letter-spacing:3px; color:var(--gold); border-bottom:1px solid rgba(186,159,111,.6); padding-bottom:3px; margin-bottom:8px;}
+  .concl .tag .tg{color:#B9CDBF; border-color:rgba(185,205,191,.6); background:transparent; margin-left:8px; letter-spacing:1px;}
+  .concl p{font-family:var(--serif); font-size:17.5px; line-height:1.7; letter-spacing:.3px; font-weight:500;}
+  .concl .hl{color:#E0C896;}
+  .concl .warn{color:#B9CDBF;}
+  .cgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:12px;}
+  .cgrid>div{background:rgba(255,255,255,.07); border:1px solid rgba(186,159,111,.45); border-radius:10px; padding:6px 12px; min-width:0;}
+  .cgrid .k{font-size:13px; color:#CDBE9E; letter-spacing:.5px;}
+  .cgrid .v{font-family:var(--serif); font-size:28px; font-weight:700; color:#F6F1E6; line-height:1.2;}
+  .cgrid .v small{font-size:14px; font-family:var(--sans); font-weight:500; color:#CDBE9E; margin-left:3px;}
+  .cgrid .v[style]{font-size:24px !important; line-height:1.4 !important;}
+
+  .bc-card{padding:12px 12px 12px;}
+  .bgrid{display:grid; grid-template-columns:1fr; row-gap:14px;}
+  .bcol .bh,.bcol .br,.bcol .axis{display:grid; grid-template-columns:minmax(84px,30%) minmax(0,1fr) 42px 42px 48px; column-gap:5px; align-items:center;}
+  .bh{font-size:12.5px; color:var(--brown); padding-bottom:5px; border-bottom:1px solid var(--line);}
+  .bh div{text-align:center;} .bh div:first-child{text-align:left;} .bh div:nth-child(2){text-align:left;}
+  .br{min-height:34px; border-bottom:1px dashed rgba(217,207,186,.7);}
+  .bn{font-size:14px; font-weight:500; line-height:1.2;}
+  .bd{display:block; font-size:11px; color:#8a7a66; line-height:1.1;}
+  .bt{position:relative; height:100%; display:flex; align-items:center;}
+  .bf{flex:0 0 auto; height:13px; border-radius:3px; background:#9A8A74;}
+  .bv2{font-family:var(--serif); font-weight:700; font-size:15px; white-space:nowrap;}
+  .bc,.b6{text-align:center; font-family:var(--serif); font-weight:600; font-size:14.5px;}
+  .b6{color:var(--brown);}
+  .br.off .bn,.br.avg .bn{font-weight:700;}
+  .br.off .bf{background:var(--brown);}
+  .br.avg .bf{background:var(--gold);}
+  .br.avg{background:rgba(186,159,111,.10);}
+  .br.off{background:rgba(88,71,56,.07);}
+  .br.imf .bf{background:#C9BFAE;}
+  .chartwrap{position:relative;}
+  .avgov{position:absolute; top:0; bottom:0; pointer-events:none;
+         left:calc(30% + 5px); width:calc(70% - 5px - 147px);}
+  .avgline{position:absolute; top:-2px; bottom:-2px; border-left:2px dashed var(--red); left:68.5%;}
+  .axis{margin-top:3px;}
+  .axis .ax{position:relative; height:18px; font-size:11px; color:var(--brown);}
+  .axis .ax span{position:absolute; transform:translateX(-50%);}
+  .legend{display:flex; gap:6px 16px; flex-wrap:wrap; font-size:13px; color:var(--brown); margin-top:8px; padding-top:8px; border-top:1px solid var(--line);}
+  .legend i{display:inline-block; width:16px; height:9px; border-radius:2px; margin-right:5px; vertical-align:0;}
+  .note{font-size:13px; color:var(--brown); line-height:1.55; margin-top:6px;}
+
+  .kpis{display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:10px;}
+  .kpi{background:var(--card); border:1.5px solid var(--line); border-radius:11px; padding:8px 12px; min-width:0;}
+  .kpi .k{font-size:13.5px; color:var(--brown);}
+  .kpi .v{font-family:var(--serif); font-weight:700; font-size:22px; line-height:1.2;}
+  .kpi .v small{font-size:14px !important; font-family:var(--sans) !important;}
+  .kpi .s{font-size:13px; color:var(--brown); line-height:1.45;}
+
+  .lk{padding:12px;}
+  .flow{display:flex; flex-direction:column; align-items:stretch;}
+  .fb{border-radius:12px; padding:10px 12px; background:var(--soft); border:1.5px solid var(--line); min-width:0;}
+  .fb .t{font-family:var(--serif); font-size:17px; font-weight:700; letter-spacing:.5px; margin-bottom:2px;}
+  .fb p{font-size:15px; line-height:1.55;}
+  .fb.end{background:rgba(166,58,50,.07); border-color:rgba(166,58,50,.4);}
+  .fb.end .t{color:var(--red);}
+  .arr{display:flex; align-items:center; justify-content:center; color:var(--gold); font-size:26px; font-weight:700; line-height:1; transform:rotate(90deg); padding:2px 0;}
+  .two,.fund{display:grid; grid-template-columns:1fr; gap:10px; margin-top:10px;}
+  .pol{border-radius:12px; padding:10px 12px; border:1.5px solid var(--line); background:#fff;}
+  .pol h3{font-family:var(--serif); font-size:17px; letter-spacing:.5px; margin-bottom:2px;}
+  .pol p{font-size:15px; line-height:1.55;}
+  .pol.tight{border-left:5px solid var(--brown);}
+  .pol.loose{border-left:5px solid var(--gold);}
+  .fund .fb.in{border-left:5px solid var(--red);}
+  .fund .fb.out{border-left:5px solid var(--green);}
+  .syn{margin-top:10px; background:var(--ink); color:#F6F1E6; border-radius:11px; padding:10px 12px; font-size:15px; line-height:1.6;}
+  .syn b{color:#E0C896;}
+
+  .scs{display:grid; grid-template-columns:1fr; gap:10px;}
+  .sc{background:var(--card); border:1.5px solid var(--line); border-radius:14px; overflow:hidden;}
+  .sc .hd{padding:8px 14px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; justify-content:space-between; gap:8px;}
+  .sc .hd .nm{font-family:var(--serif); font-size:19px; font-weight:700; letter-spacing:1px;}
+  .sc .hd .g{font-family:var(--serif); font-size:26px; font-weight:700; line-height:1.15; white-space:nowrap;}
+  .sc .hd .g small{font-size:13px; font-family:var(--sans); font-weight:500; margin-left:3px;}
+  .sc.op .hd{background:rgba(166,58,50,.08);} .sc.op .hd .nm,.sc.op .hd .g{color:var(--red);}
+  .sc.ba .hd{background:rgba(186,159,111,.20);} .sc.ba .hd .nm,.sc.ba .hd .g{color:var(--brown);}
+  .sc.co .hd{background:rgba(75,100,85,.10);} .sc.co .hd .nm,.sc.co .hd .g{color:var(--green);}
+  .sc.ba{border-color:var(--gold); border-width:2px;}
+  .sc .bd2{padding:6px 14px 8px;}
+  .sc .rw{padding:6px 0; border-bottom:1px dashed var(--line);}
+  .sc .rw:last-child{border-bottom:none;}
+  .sc .lb{display:inline-block; font-size:12.5px; font-weight:700; letter-spacing:1px; color:#FAF7F0; background:var(--brown); border-radius:5px; padding:0 7px; margin-bottom:2px;}
+  .sc p{font-size:15px; line-height:1.55;}
+
+  .hs{display:grid; grid-template-columns:1fr; gap:10px;}
+  .hcol{background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:10px 14px;}
+  .hcol h3{font-family:var(--serif); font-size:19px; font-weight:700; letter-spacing:1px; padding-bottom:5px; margin-bottom:4px; border-bottom:2px solid;}
+  .hcol .seg{font-size:16px; font-weight:700; margin-top:5px;}
+  .hcol p{font-size:15px; line-height:1.55;}
+  .hcol.win h3{color:var(--red); border-color:var(--red);}
+  .hcol.lim h3{color:var(--brown); border-color:var(--gold);}
+  .hcol.prs h3{color:var(--green); border-color:var(--green);}
+  .hnote{margin-top:8px; font-size:14px; color:var(--brown); line-height:1.55;}
+
+  .yf{display:flex; flex-direction:column; gap:8px;}
+  .yi{display:flex; gap:12px; background:var(--card); border:1.5px solid var(--line); border-radius:12px; padding:10px 12px;}
+  .yi .no{flex:0 0 30px; height:30px; border-radius:50%; background:var(--brown); color:#FAF7F0; font-family:var(--serif); font-size:16px; display:flex; align-items:center; justify-content:center; margin-top:2px;}
+  .yi .t{font-family:var(--serif); font-size:17px; font-weight:700; letter-spacing:.5px; margin-bottom:2px; line-height:1.35;}
+  .yi p{font-size:15px; line-height:1.6;}
+
+  .tw{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+  table.tl2{width:100%; border-collapse:collapse; background:var(--card); border:1.5px solid var(--line); border-radius:14px;}
+  .tl2 th,.tl2 td{padding:7px 6px; text-align:left; vertical-align:top; border-bottom:1px dashed var(--line);}
+  .tl2 th{font-size:12.5px; color:var(--brown); letter-spacing:1px; font-weight:600; border-bottom:1px solid var(--line);}
+  .tl2 tr:last-child td{border-bottom:none;}
+  .tl2 .td{font-family:var(--serif); font-weight:700; font-size:14px; white-space:nowrap; line-height:1.35; padding-left:6px;}
+  .tl2 tr.key td{background:rgba(186,159,111,.12);}
+  .tl2 tr.key .td{box-shadow:inset 3px 0 0 var(--gold);}
+  .tl2 .te{font-size:14.5px; font-weight:700; line-height:1.4;}
+  .tl2 .tf{font-size:13.5px; color:var(--brown); line-height:1.4;}
+
+  footer{margin-top:26px; border-top:1px solid var(--gold); padding-top:12px; text-align:center; color:var(--brown); font-size:13px; line-height:1.75;}
+  footer .pend{display:inline-block; color:var(--green); border:1.5px solid rgba(75,100,85,.45); border-radius:999px; padding:1px 14px; margin-bottom:6px; font-size:13.5px;}
+  footer .disc{display:inline-block; color:var(--ink); border:1.5px solid var(--gold); border-radius:999px; padding:1px 14px; margin-top:6px; font-size:13.5px; letter-spacing:1.5px;}
+
+  @media (min-width:640px){
+    body{font-size:16.5px;}
+    .page{padding:0 24px 36px;}
+    .toc{margin:0 -24px;} .tocin{padding:9px 24px;}
+    h1{letter-spacing:3px;}
+    .brand{font-size:13px;} .brand b{font-size:17px;}
+    header svg.sun{max-width:340px;}
+    .concl{padding:22px 30px 24px;}
+    .concl p{font-size:20px;}
+    .cgrid{grid-template-columns:repeat(4,1fr); gap:10px;}
+    .cgrid .v{font-size:30px;}
+    .cgrid .v[style]{font-size:24px !important;}
+    .bgrid{grid-template-columns:1fr 1fr; column-gap:18px;}
+    .bcol .bh,.bcol .br,.bcol .axis{grid-template-columns:104px minmax(0,1fr) 42px 42px 48px;}
+    .avgov{left:calc(104px + 5px); width:calc(100% - 104px - 5px - 147px);}
+    .kpis{grid-template-columns:repeat(4,1fr);}
+    .flow{flex-direction:row;}
+    .flow .fb{flex:1;}
+    .arr{flex:0 0 26px; transform:none; padding:0;}
+    .two,.fund{grid-template-columns:1fr 1fr;}
+    .scs{grid-template-columns:repeat(3,1fr);}
+    .sc .hd{display:block;}
+    .hs{grid-template-columns:repeat(3,1fr);}
+    .tl2 .td{font-size:15px;} .tl2 .te{font-size:15.5px;} .tl2 .tf{font-size:14.5px;}
+    .tl2 th,.tl2 td{padding:8px 10px;}
+  }
+
+  .nw{display:inline-block; white-space:nowrap;}
+  h1 .nw{display:inline-block;}
+  @media (max-width:639px){
+    .brand{position:static; text-align:center; margin-bottom:2px;}
+    .brand b{display:inline; margin-right:8px;}
+    header{padding-top:12px;}
+    .cgrid .k{font-size:12.5px;}
+    .cgrid .v[style]{font-size:22px !important;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header id="top">
+    <div class="brand"><b>御風堂</b>市場觀察</div>
+    <svg class="sun" viewBox="0 0 680 154" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#BA9F6F" stroke-width="1.6" stroke-linecap="round">
+        <line x1="340" y1="8" x2="340" y2="32"/><line x1="266" y1="26" x2="280" y2="48"/><line x1="414" y1="26" x2="400" y2="48"/>
+        <line x1="210" y1="70" x2="236" y2="82"/><line x1="470" y1="70" x2="444" y2="82"/>
+        <line x1="180" y1="122" x2="210" y2="122"/><line x1="500" y1="122" x2="470" y2="122"/>
+      </g>
+      <path d="M250 128 A90 90 0 0 1 430 128" stroke="#BA9F6F" stroke-width="2.4"/>
+      <path d="M274 128 A66 66 0 0 1 406 128" stroke="#BA9F6F" stroke-width="1.4" opacity=".7"/>
+      <path d="M298 128 A42 42 0 0 1 382 128" fill="#BA9F6F" opacity=".22"/>
+      <path d="M298 128 A42 42 0 0 1 382 128" stroke="#BA9F6F" stroke-width="1.6"/>
+      <g stroke="#584738" stroke-width="1.6" opacity=".85">
+        <line x1="52" y1="92" x2="52" y2="124"/><rect x="45" y="102" width="14" height="16" fill="#F1EADA"/>
+        <line x1="80" y1="84" x2="80" y2="116"/><rect x="73" y="90" width="14" height="18" fill="#A63A32" stroke="#A63A32"/>
+        <line x1="108" y1="80" x2="108" y2="110"/><rect x="101" y="86" width="14" height="14" fill="#F1EADA"/>
+        <line x1="136" y1="66" x2="136" y2="100"/><rect x="129" y="72" width="14" height="20" fill="#A63A32" stroke="#A63A32"/>
+        <line x1="164" y1="58" x2="164" y2="90"/><rect x="157" y="64" width="14" height="16" fill="#A63A32" stroke="#A63A32"/>
+        <line x1="544" y1="60" x2="544" y2="92"/><rect x="537" y="66" width="14" height="16" fill="#A63A32" stroke="#A63A32"/>
+        <line x1="572" y1="70" x2="572" y2="104"/><rect x="565" y="78" width="14" height="16" fill="#F1EADA"/>
+        <line x1="600" y1="56" x2="600" y2="94"/><rect x="593" y="62" width="14" height="22" fill="#A63A32" stroke="#A63A32"/>
+        <line x1="628" y1="64" x2="628" y2="98"/><rect x="621" y="70" width="14" height="16" fill="#F1EADA"/>
+      </g>
+      <line x1="20" y1="128" x2="660" y2="128" stroke="#584738" stroke-width="1.6"/>
+      <line x1="120" y1="140" x2="560" y2="140" stroke="#BA9F6F" stroke-width="1" opacity=".8"/>
+    </svg>
+    <h1><span class="nw">2027 台灣經濟前景｜</span><span class="nw">房市 × 股市整合分析</span></h1>
+    <div class="subtitle">2026.12.18 御風堂 市場觀察</div>
+  </header>
+<nav class="toc" aria-label="章節目錄"><div class="tocin">
+  <a href="#concl">結論</a><a href="#s1">01 機構預測</a><a href="#s2">02 股房連動</a><a href="#s3">03 三種情境</a><a href="#s4">04 房市分化</a><a href="#s5">05 御風堂意涵</a><a href="#s6">06 觀察時間軸</a><a href="#src">來源</a>
+</div></nav>
+
+  <section class="concl" id="concl">
+    <div class="tag">結論先行<span class="tg i">推論</span></div>
+    <p>2027 年基準情境為<span class="hl">「高基期下強韌放緩、K 型分化」</span>：2026 年 AI 出口推升 GDP 至近 48 年新高後，2027 年成長率收斂至 6%–7%，仍居亞洲四小龍之首。資產面呈<span class="hl">股市高檔震盪、房市量微溫價盤整</span>；雙北 6,000–8,000 萬中高總價換屋最受支撐，<span class="warn">蛋白區與中南部賣壓區則分化修正</span>。</p>
+    <div class="cgrid">
+      <div><div class="k">央行 2027 GDP</div><div class="v">7.08<small>%</small></div></div>
+      <div><div class="k">主計總處 2027 GDP</div><div class="v">6.51<small>%</small></div></div>
+      <div><div class="k">15 家機構平均</div><div class="v">6.85<small>%</small></div></div>
+      <div><div class="k"><span class="nw">2026 基期</span><span class="nw">（主計／央行）</span></div><div class="v" style="font-size:30px; line-height:1.44;"><span class="nw">13.28 /</span> <span class="nw">13.50<small>%</small></span></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s1">
+    <div class="sh"><span class="idx">01</span><h2><span class="nw">機構預測：</span><span class="nw">2027 年 GDP 成長率</span></h2><span class="ln"></span><span class="tg c">確</span></div>
+    <div class="card bc-card">
+      <div class="bgrid"><div class="bcol"><div class="bh"><div>機構（發布日）</div><div>2027 GDP %</div><div></div><div>CPI %</div><div>2026 %</div></div><div class="chartwrap"><div class="br f"><div class="bn">野村 Nomura<span class="bd">12/11</span></div><div class="bt"><div class="bf" style="width:90.00%"></div></div><div class="bv2">9.00</div><div class="bc">1.90</div><div class="b6">13.80</div></div>
+<div class="br f"><div class="bn">摩根士丹利<span class="bd">12/11</span></div><div class="bt"><div class="bf" style="width:87.03%"></div></div><div class="bv2">8.70</div><div class="bc">2.10</div><div class="b6">13.50</div></div>
+<div class="br f"><div class="bn">瑞銀 UBS<span class="bd">12/15</span></div><div class="bt"><div class="bf" style="width:82.97%"></div></div><div class="bv2">8.30</div><div class="bc">1.70</div><div class="b6">12.50</div></div>
+<div class="br f"><div class="bn">摩根大通<span class="bd">12/11</span></div><div class="bt"><div class="bf" style="width:80.00%"></div></div><div class="bv2">8.00</div><div class="bc">2.00</div><div class="b6">13.00</div></div>
+<div class="br f"><div class="bn">渣打銀行<span class="bd">12/11</span></div><div class="bt"><div class="bf" style="width:75.00%"></div></div><div class="bv2">7.50</div><div class="bc">2.10</div><div class="b6">12.80</div></div>
+<div class="br off"><div class="bn">中央銀行<span class="bd">12/17</span></div><div class="bt"><div class="bf" style="width:70.80%"></div></div><div class="bv2">7.08</div><div class="bc">2.02</div><div class="b6">13.50</div></div>
+<div class="br f"><div class="bn">美銀 BofA<span class="bd">12/16</span></div><div class="bt"><div class="bf" style="width:70.00%"></div></div><div class="bv2">7.00</div><div class="bc">1.90</div><div class="b6">13.00</div></div>
+<div class="br avg"><div class="bn">15 家機構平均<span class="bd">12/17</span></div><div class="bt"><div class="bf" style="width:68.48%"></div></div><div class="bv2">6.85</div><div class="bc">1.99</div><div class="b6">12.85</div></div>
+<div class="br f"><div class="bn">星展銀行<span class="bd">12/11</span></div><div class="bt"><div class="bf" style="width:66.01%"></div></div><div class="bv2">6.60</div><div class="bc">2.10</div><div class="b6">12.70</div></div><div class="avgov"><div class="avgline"></div></div></div><div class="axis"><div></div><div class="ax"><span style="left:0.0%">0</span><span style="left:20.0%">2</span><span style="left:40.0%">4</span><span style="left:60.0%">6</span><span style="left:80.0%">8</span><span style="left:100.0%">10</span></div><div></div><div></div><div></div></div></div><div class="bcol"><div class="bh"><div>機構（發布日）</div><div>2027 GDP %</div><div></div><div>CPI %</div><div>2026 %</div></div><div class="chartwrap"><div class="br off"><div class="bn">主計總處<span class="bd">11/27</span></div><div class="bt"><div class="bf" style="width:65.07%"></div></div><div class="bv2">6.51</div><div class="bc">1.96</div><div class="b6">13.28</div></div>
+<div class="br t"><div class="bn">台經院<span class="bd">11/09</span></div><div class="bt"><div class="bf" style="width:64.49%"></div></div><div class="bv2">6.45</div><div class="bc">1.94</div><div class="b6">12.34</div></div>
+<div class="br f"><div class="bn">高盛<span class="bd">12/16</span></div><div class="bt"><div class="bf" style="width:63.41%"></div></div><div class="bv2">6.34</div><div class="bc">2.18</div><div class="b6">12.95</div></div>
+<div class="br t"><div class="bn">台綜院<span class="bd">12/16</span></div><div class="bt"><div class="bf" style="width:62.54%"></div></div><div class="bv2">6.25</div><div class="bc">2.01</div><div class="b6">13.25</div></div>
+<div class="br t"><div class="bn">中經院<span class="bd">10/16</span></div><div class="bt"><div class="bf" style="width:59.71%"></div></div><div class="bv2">5.97</div><div class="bc">1.89</div><div class="b6">12.16</div></div>
+<div class="br f"><div class="bn">滙豐 HSBC<span class="bd">12/16</span></div><div class="bt"><div class="bf" style="width:53.99%"></div></div><div class="bv2">5.40</div><div class="bc">2.20</div><div class="b6">11.00</div></div>
+<div class="br t"><div class="bn">國泰台大<span class="bd">12/15</span></div><div class="bt"><div class="bf" style="width:51.01%"></div></div><div class="bv2">5.10</div><div class="bc">2.00</div><div class="b6">13.10</div></div>
+<div class="br f"><div class="bn">S&P Global MI<span class="bd">12/15</span></div><div class="bt"><div class="bf" style="width:51.01%"></div></div><div class="bv2">5.10</div><div class="bc">1.89</div><div class="b6">12.56</div></div>
+<div class="br imf"><div class="bn">IMF（10 月）<span class="bd">10/13</span></div><div class="bt"><div class="bf" style="width:42.97%"></div></div><div class="bv2">4.30</div><div class="bc">—</div><div class="b6">10.70</div></div><div class="avgov"><div class="avgline"></div></div></div><div class="axis"><div></div><div class="ax"><span style="left:0.0%">0</span><span style="left:20.0%">2</span><span style="left:40.0%">4</span><span style="left:60.0%">6</span><span style="left:80.0%">8</span><span style="left:100.0%">10</span></div><div></div><div></div><div></div></div></div></div>
+      <div class="legend">
+        <span><i style="background:var(--brown)"></i>官方（央行、主計總處）</span>
+        <span><i style="background:var(--gold)"></i>15 家機構平均</span>
+        <span><i style="background:#9A8A74"></i>智庫／外資投行</span>
+        <span><i style="background:#C9BFAE"></i>IMF（10 月，時點較早）</span>
+      </div>
+      <div class="note">央行 12/17 預估 2027 CPI 2.02%（核心 CPI 2.03%）；主計總處 11/27 預估 1.96%。IMF 2027 CPI 未查得。星展為經濟日報另行報導，非央行附表所列機構。</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">2027 商品出口 <span class="tg c">確</span></div><div class="v">+18.63%</div><div class="s">1 兆 1,135 億美元<br>主計總處 11/27</div></div>
+      <div class="kpi"><div class="k">2027 民間投資 <span class="tg c">確</span></div><div class="v">+5.14%</div><div class="s">2026 年 14.90%</div></div>
+      <div class="kpi"><div class="k">2027 民間消費 <span class="tg c">確</span></div><div class="v">+3.00%</div><div class="s">2026 年 4.74%</div></div>
+      <div class="kpi"><div class="k"><span class="nw">AI 投資退燒風險</span> <span class="tg j">解讀</span></div><div class="v grn">−4<small style="font-size:18px; font-family:'Noto Sans CJK TC'; font-weight:500;"> 個百分點</small></div><div class="s">星展：若美國科技投資<br>回到歷史水準</div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s2">
+    <div class="sh"><span class="idx">02</span><h2>股市 × 房市連動</h2><span class="ln"></span></div>
+    <div class="card lk">
+      <div class="flow">
+        <div class="fb"><div class="t">AI／半導體獲利</div><p>12/17 加權收 <b>38,267.23</b>（+3.80%）；台積電 <b>2,090</b> 元。2026 GDP 逾 13% <span class="tg c">確</span></p></div>
+        <div class="arr">›</div>
+        <div class="fb"><div class="t">財富效應累積</div><p>科技高階主管、供應鏈業主與股市獲利內資累積頭期款與現金流；1–10 月 M2 年增 6.73% <span class="tg i">推論</span></p></div>
+        <div class="arr">›</div>
+        <div class="fb end"><div class="t">雙北中高總價換屋</div><p>第 2 戶取消 7 成上限、豪宅門檻各上調 1,000 萬，<b>6,000–8,000 萬</b>成為支撐最強產品線 <span class="tg j">解讀</span></p></div>
+      </div>
+
+      <div class="two">
+        <div class="pol tight"><h3>利率緊 <span class="tg c">確</span></h3><p>央行 12/17 升息半碼，重貼現率升至 <b>2.125%</b>（2008 年以來高點），12/18 生效；青安 3.0 前 3 年利率 1.775%→1.9%。通膨續升不排除再升息。</p></div>
+        <div class="pol loose"><h3>信用鬆 <span class="tg c">確</span></h3><p>第 2 戶取消成數上限；第 3 戶以上、法人、高價住宅、餘屋貸款 3 成→4 成；豪宅門檻北市 8,000 萬、新北 7,000 萬、其他 5,000 萬。銀行總量管制未解除。</p></div>
+      </div>
+
+      <div class="fund">
+        <div class="fb in"><div class="t red">支撐：內資撐盤</div><p>12/17 三大法人合計買超 <b>155.84 億</b>，其中投信買超 <b>195.12 億</b> <span class="tg c">確</span></p></div>
+        <div class="fb out"><div class="t grn">壓抑：外資與全球高利率</div><p>外資賣超 <b>96.22 億</b>、台指期淨空單 <b>101,935 口</b>；12/16 美元指數 106.62、10 年美債 4.899% <span class="tg c">確</span></p></div>
+      </div>
+      <div class="syn"><span class="tg i" style="color:#B9CDBF; border-color:rgba(185,205,191,.6);">推論</span> 2027 資產價格由<b>內資超額儲蓄</b>支撐、受<b>外資匯出與全球高利率</b>壓抑；台股顯著回檔時，部分獲利了結內資可能轉進雙北蛋黃區中高總價不動產，但系統性重挫則會削弱換屋與裝修意願。</div>
+    </div>
+  </section>
+
+  <section class="sec" id="s3">
+    <div class="sh"><span class="idx">03</span><h2>2027 三種情境</h2><span class="ln"></span><span class="tg i">推論</span></div>
+    <div class="scs">
+      <div class="sc op">
+        <div class="hd"><div class="nm">樂觀</div><div class="g">7.5–9.0%<small>GDP</small></div></div>
+        <div class="bd2">
+          <div class="rw"><span class="lb">觸發</span><p>美國 AI 資料中心如期推進、管制溫和；CPI 降至 2% 以下、央行停止升息；銀行實質配合放貸。</p></div>
+          <div class="rw"><span class="lb">股市</span><p>AI 獲利續上修、外資空單回補，指數震盪走高。</p></div>
+          <div class="rw"><span class="lb">房市</span><p>換屋與中高總價成交明顯回溫，雙北蛋黃區價微漲。</p></div>
+        </div>
+      </div>
+      <div class="sc ba">
+        <div class="hd"><div class="nm">基準（機率最高）</div><div class="g">6.0–7.0%<small>GDP</small></div></div>
+        <div class="bd2">
+          <div class="rw"><span class="lb">觸發</span><p>AI 需求穩健但增速放緩；通膨黏著 2% 上下、央行觀望；銀行審慎放貸。</p></div>
+          <div class="rw"><span class="lb">股市</span><p>內資撐盤、外資高檔調節，高檔區間大震盪，選股重於大盤。</p></div>
+          <div class="rw"><span class="lb">房市</span><p>「量微溫、價盤整」；雙北 6,000–8,000 萬撐盤，蛋白區／中南部微幅修正。</p></div>
+        </div>
+      </div>
+      <div class="sc co">
+        <div class="hd"><div class="nm">保守</div><div class="g">3.0–5.0%<small>GDP</small></div></div>
+        <div class="bd2">
+          <div class="rw"><span class="lb">觸發</span><p>美國擴大 AI 出口管制或雲端巨頭削減資本支出；通膨再起迫使央行再升息；「央行鬆了、銀行不放」。</p></div>
+          <div class="rw"><span class="lb">股市</span><p>科技股估值修正、外資持續匯出，財富效應反轉。</p></div>
+          <div class="rw"><span class="lb">房市</span><p>交易量再度萎縮，雙北中高總價議價空間擴大，蛋白區與餘屋區較明顯跌價。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s4">
+    <div class="sh"><span class="idx">04</span><h2>房市分化：誰受惠、誰承壓</h2><span class="ln"></span><span class="tg j">解讀</span></div>
+    <div class="hs">
+      <div class="hcol win"><h3>▲ 受惠</h3>
+        <div class="seg">換屋族</div><p>第 2 戶拿掉成數上限（仍無寬限期），遞延需求可望釋出。</p>
+        <div class="seg">雙北 6,000–8,000 萬中高總價宅</div><p>豪宅門檻上修後，原卡在豪宅線附近物件貸款條件大幅改善，價格支撐最強。</p></div>
+      <div class="hcol lim"><h3>＝ 放寬有限</h3>
+        <div class="seg">真正豪宅</div><p>雙北 7,000／8,000 萬以上，成數僅由 3 成調至 4 成。</p>
+        <div class="seg">建商與餘屋</div><p>餘屋貸款放寬至 4 成，資金壓力減輕，但仍須務實定價。</p></div>
+      <div class="hcol prs"><h3>▼ 承壓</h3>
+        <div class="seg">首購族</div><p>未受惠鬆綁還要承擔升息，部分首購利率恐逼近 3%。</p>
+        <div class="seg">蛋白區／重劃區／中南部賣壓區</div><p>供給多、買氣觀望，議價空間可能擴大、價格微幅修正。</p></div>
+    </div>
+    <div class="hnote">關鍵變數：銀行是否實際配合放貸（尚未驗證）；10 月底不動產貸款集中度 33.73%，為 2006 年 4 月以來新低 <span class="tg c">確</span>。</div>
+  </section>
+
+  <section class="sec" id="s5">
+    <div class="sh"><span class="idx">05</span><h2>對御風堂的意涵</h2><span class="ln"></span><span class="tg i">推論</span></div>
+    <div class="yf">
+      <div class="yi"><div class="no">1</div><div><div class="t">主攻雙北 6,000–8,000 萬科技／出口業換屋族</div><p>2027 Q1 起行銷、作品集與提案對焦「中高總價換屋／毛胚／老屋翻新升級」，推出「換屋過渡期時程與預算控管」提案模組，回應無寬限期下業主對現金流與工期的重視。</p></div></div>
+      <div class="yi"><div class="no">2</div><div><div class="t">Q1 佈局，迎接 Q2–Q3 交屋裝修高峰</div><p>成交回溫後裝修需求遞延 3–6 個月。Q1 建立科技／出口業換屋潛客名單，經營房仲、代銷與私人銀行異業窗口，並盤點產能避免集中進案塞車。</p></div></div>
+      <div class="yi"><div class="no">3</div><div><div class="t">商空優先 AI／高毛利出口業，守緊合約與報價</div><p>優先開發 AI、資通訊、生技與高毛利出口業總部與招待空間；對傳產或高槓桿業主嚴守階段請款，報價明確有效期與工資物調條款。</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="s6">
+    <div class="sh"><span class="idx">06</span><h2>未來 3–6 個月觀察時間軸</h2><span class="ln"></span></div>
+    <div class="tw"><table class="tl2">
+<thead><tr><th class="td">時間</th><th class="te">事件</th><th class="tf">觀察重點</th></tr></thead><tbody>
+<tr><td class="td">12/18 今日</td><td class="te">日本央行利率決議、植田記者會（14:30）</td><td class="tf">日圓與套利交易、外資流向短線影響 <span class="tg c">確</span></td></tr>
+<tr><td class="td">約 12/22–23</td><td class="te">中研院發布《2027 年臺灣經濟情勢總展望》</td><td class="tf">補齊最後一家主要智庫的 2027 估值（依歷年慣例） <span class="tg i">推論</span></td></tr>
+<tr><td class="td">約 1/8</td><td class="te">主計總處 12 月 CPI；財政部 12 月出口</td><td class="tf">CPI 是否續破 2%、AI 出口動能是否延續</td></tr>
+<tr><td class="td">1 月中旬</td><td class="te">中美貿易休戰期限與美國經貿／關稅動態</td><td class="tf">中經院點名的 2027 上半年風險窗口 <span class="tg j">解讀</span></td></tr>
+<tr><td class="td">1/26–27</td><td class="te">美國 FOMC 利率會議（台北 1/28 凌晨公布）</td><td class="tf">Fed 緊縮立場、美元指數與 10 年美債 <span class="tg c">確</span></td></tr>
+<tr><td class="td">約 1 月底</td><td class="te">主計總處 2026 Q4 GDP 概估</td><td class="tf">驗證 2026 全年是否落在 13.28%–13.50%</td></tr>
+<tr class="key"><td class="td">約 2 月底</td><td class="te">主計總處 2026 全年初步統計暨 2027 預測；六都買賣移轉棟數</td><td class="tf">關鍵驗證：銀行是否實際放貸、雙北換屋移轉量是否回升 <span class="tg i">推論</span></td></tr>
+<tr><td class="td">3/16–17</td><td class="te">美國 FOMC 會議暨點陣圖（台北 3/18 凌晨）</td><td class="tf">2027 全年美息路徑 <span class="tg c">確</span></td></tr>
+<tr class="key"><td class="td">3/18</td><td class="te">台灣央行 Q1 理監事聯席會議</td><td class="tf">判斷停看聽或再度升息半碼 <span class="tg c">確</span></td></tr>
+<tr><td class="td">4/27–28、6/8–9</td><td class="te">美國 FOMC 會議</td><td class="tf">上半年全球資金成本是否見頂 <span class="tg c">確</span></td></tr>
+<tr><td class="td">約 4 月底<br>約 5 月底</td><td class="te">主計總處 2027 Q1 概估與修正預測</td><td class="tf">高基期下出口與民間投資是否維持預估軌道</td></tr>
+<tr class="key"><td class="td">6/17</td><td class="te">台灣央行 Q2 理監事聯席會議</td><td class="tf">評估上半年「利率緊、信用鬆」成效 <span class="tg c">確</span></td></tr>
+</tbody></table></div>
+  </section>
+
+  <footer id="src">
+    <div class="pend">中研院 2027 預測約 12/22–23 發布，尚未納入</div><br>
+    主要來源：中央銀行 12/17 理監事會決議新聞稿與機構預測附表、2027 會議日程｜行政院主計總處 11/27 國民所得統計與預測｜央行彙整 15 家國內外機構｜經濟日報（星展、主計總處）｜工商時報（中經院）｜IMF 2026/10 WEO｜Fed 2027 FOMC 日程｜12/17–12/18 盤前與房市政策彙整<br>
+    <span class="disc">非投資或買賣指令</span>
+  </footer>
+</div>
+</body>
+</html>
